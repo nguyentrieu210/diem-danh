@@ -1,0 +1,35 @@
+name = "diem-danh-prod"
+main = "src/worker/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Domain khách (trung tâm Ngọc Anh) — custom domain trên zone kairo.vn.
+[[routes]]
+pattern = "ngocanh.kairo.vn"
+custom_domain = true
+
+[assets]
+directory = "./dist/frontend"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Shared tier: production resolves the customer's D1 from control-plane metadata
+# and connects by D1 REST through tenancy-kit. This binding is only a local
+# development fallback when ALLOW_DEV_D1_BINDING=true in .dev.vars.
+[[d1_databases]]
+binding = "CUSTOMER_DB"
+database_name = "diem-danh-customer-dev"
+database_id = "bd9eadd1-9934-4ef8-9467-3df617de8694"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "diem-danh-files"
+
+[vars]
+APP_VERSION = "0.1.0"
+APP_SLUG = "diem-danh"
+TENANCY_MODE = "shared"
+# Single-school deployment: dùng D1 binding trực tiếp (1 trường = 1 D1).
+# Khi bán nhiều trường, đặt "false" + cấu hình D1 REST (CLOUDFLARE_ACCOUNT_ID + D1_API_TOKEN + DEFAULT_CUSTOMER_DB_UUID).
+ALLOW_DEV_D1_BINDING = "true"

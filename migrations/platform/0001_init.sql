@@ -1,0 +1,3 @@
+-- Shared-tier app: no app-owned platform DB.
+-- Tenant/customer metadata, entitlement, and D1 UUID mapping are owned by the AppWeb control plane.
+-- Keep this placeholder so older scaffold scripts do not accidentally create app-local platform tables.

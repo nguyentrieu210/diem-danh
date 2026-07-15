@@ -1,0 +1,21 @@
+{
+  "name": "@appweb/tenancy-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./types": "./src/types.ts",
+    "./transport": "./src/transport.ts",
+    "./resolver": "./src/resolver.ts",
+    "./table": "./src/table.ts",
+    "./util": "./src/util.ts",
+    "./index": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "hono": ">=4"
+  }
+}

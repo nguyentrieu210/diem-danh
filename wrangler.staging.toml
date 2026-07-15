@@ -1,0 +1,26 @@
+# Staging shared Worker. Customer D1 is resolved by tenancy-kit; the binding
+# below is only for local/dev fallback when explicitly enabled.
+name = "diem-danh-staging"
+main = "src/worker/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist/frontend"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "CUSTOMER_DB"
+database_name = "diem-danh-customer-dev"
+database_id = "local-dev-diem-danh-customer"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "diem-danh-files-staging"
+
+[vars]
+APP_VERSION = "0.1.0"
+APP_SLUG = "diem-danh"
+TENANCY_MODE = "shared"
+ALLOW_DEV_D1_BINDING = "false"
